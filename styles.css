@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Barlow+Condensed:wght@500;700;900&display=swap');
+
+:root { --amber:#f4a51c; --ink:#11150f; --cream:#d9d1bc; }
+* { box-sizing:border-box; }
+html, body { width:100%; height:100%; margin:0; overflow:hidden; background:#151913; }
+body { color:#eef0df; font-family:'Barlow Condensed', sans-serif; }
+.game-shell { height:100dvh; min-height:480px; display:grid; grid-template-rows:74px 1fr; background:#0d100c; }
+.topbar { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:0 28px; border-bottom:4px solid #a06a20; background:linear-gradient(90deg,#171c16,#20251d 55%,#171c16); position:relative; z-index:20; }
+.brand { display:flex; align-items:center; gap:10px; color:#f0ad32; font-family:'Black Ops One',impact,sans-serif; font-size:20px; letter-spacing:1px; }
+.brand-mark { width:38px; height:38px; display:grid; place-items:center; border:2px solid #d69228; transform:skew(-8deg); color:#171a12; background:#d69228; box-shadow:inset 0 0 0 4px #25291e; }
+.scoreboard { height:100%; display:flex; align-items:center; }
+.score { display:flex; align-items:center; height:46px; width:125px; gap:12px; border:1px solid #555848; background:#171b15; }
+.score.player { justify-content:flex-end; padding-right:10px; border-right:0; }
+.score.enemy { justify-content:flex-start; padding-left:10px; border-left:0; }
+.score span { font-size:12px; letter-spacing:2px; color:#aaa; }
+.score strong { font-family:'Black Ops One',impact,sans-serif; font-size:25px; }
+.player strong { color:#65a95e; }.enemy strong { color:#e36c45; }
+.timer { width:82px; height:54px; display:grid; place-items:center; background:#2a3024; border:1px solid #666951; font-family:'Black Ops One',impact,sans-serif; color:#f2bc55; font-size:20px; }
+.icon-button { justify-self:end; width:38px; height:38px; border:1px solid #55594b; background:#242920; color:#ddd; font-family:serif; cursor:pointer; }
+.arena-wrap { position:relative; min-height:0; overflow:hidden; background:#7d7955; }
+canvas { width:100%; height:100%; display:block; object-fit:contain; background:#77785a; }
+.overlay { position:absolute; inset:0; z-index:10; display:grid; place-items:center; background:rgba(18,21,15,.56); backdrop-filter:blur(2px); }
+.hidden { display:none !important; }
+.panel { width:min(510px,calc(100% - 40px)); min-height:390px; padding:30px 48px 24px; text-align:center; position:relative; background:linear-gradient(145deg,rgba(43,47,37,.96),rgba(24,28,21,.98)); border:1px solid #777963; box-shadow:0 18px 60px rgba(0,0,0,.55), inset 0 0 0 6px rgba(12,15,10,.45); }
+.panel.compact { min-height:300px; }
+.panel:before,.panel:after { content:''; position:absolute; width:18px; height:18px; border:2px solid #bd7c27; }.panel:before { left:12px; top:12px; border-right:0; border-bottom:0; }.panel:after { right:12px; bottom:12px; border-left:0; border-top:0; }
+.crosshair { position:absolute; top:-31px; left:50%; transform:translateX(-50%); width:62px; height:62px; display:grid; place-items:center; border:3px solid #d59a3c; border-radius:50%; color:#d59a3c; background:#23281e; font-size:34px; }
+.eyebrow { margin:40px 0 7px; color:#cf9a43; font-size:13px; letter-spacing:5px; }
+h1 { margin:0; color:#f1ede0; font-family:'Black Ops One',impact,sans-serif; font-size:48px; line-height:1.1; text-shadow:3px 3px 0 #34372c; }
+.mission-copy { margin:18px 0 22px; color:#c0c2b0; font-size:16px; line-height:1.5; letter-spacing:.8px; }
+.primary { width:220px; height:50px; border:0; clip-path:polygon(7% 0,100% 0,93% 100%,0 100%); background:linear-gradient(#eab84a,#c48829); color:#1b1e17; font-family:'Black Ops One',impact,sans-serif; font-size:15px; cursor:pointer; box-shadow:0 5px 0 #75501d; }
+.primary:active { transform:translateY(3px); box-shadow:0 2px 0 #75501d; }
+.secondary { display:block; margin:18px auto 0; border:0; background:transparent; color:#aaa; font-weight:bold; letter-spacing:2px; cursor:pointer; }
+.keys { display:flex; justify-content:center; gap:24px; margin-top:30px; color:#85897a; font-size:11px; letter-spacing:1px; }.keys b { color:#d0d2c2; }
+.touch-controls { display:none; position:absolute; z-index:8; inset:auto 16px 16px; justify-content:space-between; pointer-events:none; }.touch-controls button { pointer-events:auto; }
+.dpad { width:138px; height:138px; display:grid; grid-template-columns:repeat(3,46px); grid-template-rows:repeat(3,46px); }.dpad button { border:1px solid rgba(255,255,255,.25); border-radius:8px; background:rgba(20,24,17,.72); color:#fff; }.dpad button[data-key="ArrowUp"] { grid-column:2 }.dpad button[data-key="ArrowLeft"] { grid-row:2 }.dpad button[data-key="ArrowDown"] { grid-column:2; grid-row:3 }.dpad button[data-key="ArrowRight"] { grid-column:3; grid-row:2 }
+.fire-button { align-self:end; width:82px; height:82px; border-radius:50%; border:3px solid rgba(255,220,150,.7); background:rgba(172,93,41,.82); color:white; font-family:'Black Ops One',impact,sans-serif; }
+@media (max-width:700px) { .game-shell{grid-template-rows:62px 1fr}.topbar{padding:0 10px}.brand span:last-child{display:none}.brand-mark{width:34px;height:34px}.score{width:78px;height:40px}.score span{font-size:9px}.timer{width:66px;height:46px;font-size:16px}.icon-button{width:34px}.panel{min-height:330px;padding:24px 20px}.panel h1{font-size:36px}.keys{gap:10px}.touch-controls{display:flex}.game-shell{min-height:420px} }

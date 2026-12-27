@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Tank Battle</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">T</span><span>TANK BATTLE</span></div>
+      <div class="scoreboard">
+        <div class="score player"><span>YOU</span><strong id="playerScore">0</strong></div>
+        <div class="timer" id="timer">02:00</div>
+        <div class="score enemy"><strong id="enemyScore">0</strong><span>ENEMY</span></div>
+      </div>
+      <button class="icon-button" id="pauseBtn" aria-label="Pause game">Ⅱ</button>
+    </header>
+
+    <section class="arena-wrap">
+      <canvas id="gameCanvas" width="1200" height="720" aria-label="Tank battle arena"></canvas>
+
+      <div class="overlay" id="startOverlay">
+        <div class="panel">
+          <div class="crosshair">⌖</div>
+          <p class="eyebrow">MISSION 01</p>
+          <h1>DESERT STORM</h1>
+          <p class="mission-copy">Eliminate the enemy tank.<br />Control the arena. Survive the storm.</p>
+          <button class="primary" id="startBtn">START BATTLE</button>
+          <div class="keys">
+            <span><b>WASD</b> MOVE</span>
+            <span><b>◉</b> AIM</span>
+            <span><b>SPACE</b> FIRE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="pauseOverlay">
+        <div class="panel compact">
+          <p class="eyebrow">GAME PAUSED</p>
+          <h1>STAND BY</h1>
+          <button class="primary" id="resumeBtn">RESUME</button>
+          <button class="secondary" id="restartPauseBtn">RESTART</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="endOverlay">
+        <div class="panel compact">
+          <p class="eyebrow" id="endEyebrow">MISSION COMPLETE</p>
+          <h1 id="endTitle">VICTORY</h1>
+          <button class="primary" id="restartBtn">BATTLE AGAIN</button>
+        </div>
+      </div>
+
+      <div class="touch-controls" aria-label="Touch controls">
+        <div class="dpad">
+          <button data-key="ArrowUp" aria-label="Move up">▲</button>
+          <button data-key="ArrowLeft" aria-label="Move left">◀</button>
+          <button data-key="ArrowDown" aria-label="Move down">▼</button>
+          <button data-key="ArrowRight" aria-label="Move right">▶</button>
+        </div>
+        <button class="fire-button" id="touchFire" aria-label="Fire">FIRE</button>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
